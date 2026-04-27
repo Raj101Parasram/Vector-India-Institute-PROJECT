@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mall of America — The World's Most Visited Destination</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --white: #FFFFFF;
+    --off-white: #F5F3EE;
+    --muted: rgba(255,255,255,0.55);
+    --accent: #E63946;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed; width: 38px; height: 38px;
+    border: 1px solid rgba(201,168,76,0.6);
+    border-radius: 50%; pointer-events: none; z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s, height 0.3s;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    transition: background 0.5s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.97); backdrop-filter: blur(20px); }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600;
+    letter-spacing: 0.3em; color: var(--white);
+    text-decoration: none; text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    border: none; padding: 0.7rem 1.8rem;
+    cursor: none; transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: scale(1.03); }
+
+  /* SECTIONS */
+  section { position: relative; overflow: hidden; }
+
+  /* HERO */
+  #hero {
+    height: 100vh; min-height: 700px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .hero-video-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0A0A0A 0%, #1a1208 30%, #0d0d0d 60%, #0A0A0A 100%);
+    overflow: hidden;
+  }
+  .hero-video-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(80px); }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.1) 50%, rgba(10,10,10,0.8) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1100px; padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+    opacity: 0; animation: fadeUp 1s 0.3s forwards;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; flex: 1; max-width: 60px;
+    height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: -0.02em; text-transform: uppercase;
+    opacity: 0; animation: fadeUp 1.2s 0.5s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); font-weight: 300; }
+  .hero-subtitle {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 300; letter-spacing: 0.15em;
+    color: var(--muted); margin-top: 2rem;
+    opacity: 0; animation: fadeUp 1s 0.9s forwards;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center;
+    margin-top: 4rem;
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+  }
+  .hero-stat-item { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.4rem;
+  }
+  .hero-divider { width: 1px; height: 50px; background: rgba(201,168,76,0.3); }
+  .hero-actions {
+    display: flex; gap: 1.5rem; justify-content: center;
+    margin-top: 3.5rem;
+    opacity: 0; animation: fadeUp 1s 1.5s forwards;
+  }
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    border: none; padding: 1rem 2.5rem;
+    cursor: none; text-decoration: none; display: inline-flex; align-items: center; gap: 0.8rem;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--white); background: transparent;
+    border: 1px solid rgba(255,255,255,0.3); padding: 1rem 2.5rem;
+    cursor: none; text-decoration: none; display: inline-flex; align-items: center; gap: 0.8rem;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeIn 1s 2s forwards;
+  }
+  .scroll-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.5; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--gold); padding: 0.9rem 0; overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex; gap: 0;
+    animation: marqueeScroll 30s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--black); padding: 0 3rem;
+  }
+  .marquee-dot { color: rgba(10,10,10,0.4); }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    text-align: center; margin-bottom: 5rem;
+  }
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; width: 40px; height: 1px;
+    background: var(--gold); opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: var(--muted); max-width: 600px; margin: 1.5rem auto 0;
+    letter-spacing: 0.02em;
+  }
+
+  /* WHY SECTION */
+  #why { padding: 8rem 4rem; background: var(--dark); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(201,168,76,0.1);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .why-card {
+    background: var(--dark); padding: 3.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+  }
+  .why-card:hover { background: var(--dark2); }
+  .why-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .why-card:hover::before { opacity: 1; }
+  .why-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 700;
+    color: rgba(201,168,76,0.08); line-height: 1;
+    position: absolute; top: 1.5rem; right: 2rem;
+  }
+  .why-card-icon {
+    width: 48px; height: 48px; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-card-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .why-card-stat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3.2rem; font-weight: 700; color: var(--gold);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .why-card-title {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .why-card-desc {
+    font-size: 0.9rem; font-weight: 300; line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* RETAIL SECTION */
+  #retail { padding: 8rem 4rem; background: var(--black); }
+  .retail-layout {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: center;
+  }
+  .retail-visual {
+    position: relative;
+  }
+  .retail-img-main {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #1a1208 0%, #2a1f0a 40%, #1a1208 100%);
+    position: relative; overflow: hidden;
+  }
+  .retail-img-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 60%, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+  .retail-img-inner {
+    position: absolute; inset: 2rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2rem;
+  }
+  .retail-img-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .retail-brand-list {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem; text-align: center;
+  }
+  .retail-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 400; color: var(--muted);
+    transition: color 0.3s;
+    letter-spacing: 0.05em;
+  }
+  .retail-brand:hover { color: var(--gold); }
+  .retail-accent-box {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--gold); padding: 2rem 2.5rem;
+    text-align: center;
+  }
+  .retail-accent-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--black); line-height: 1;
+  }
+  .retail-accent-label {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(10,10,10,0.7); margin-top: 0.3rem;
+  }
+  .retail-content {}
+  .retail-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem;
+  }
+  .retail-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.4rem 1rem;
+  }
+  .retail-feature-list { list-style: none; margin-top: 2.5rem; }
+  .retail-feature-item {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    padding: 1.2rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem; font-weight: 300; line-height: 1.6; color: var(--muted);
+  }
+  .retail-feature-item::before {
+    content: ''; min-width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+    margin-top: 0.5rem; flex-shrink: 0;
+  }
+  .retail-feature-item strong { color: var(--white); font-weight: 500; }
+
+  /* LUXURY SECTION */
+  #luxury {
+    padding: 8rem 4rem;
+    background: linear-gradient(135deg, #0d0c08 0%, #1a1710 50%, #0d0c08 100%);
+  }
+  .luxury-brands-showcase {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .luxury-top-row {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 2px;
+    margin-bottom: 2px; background: rgba(201,168,76,0.15);
+  }
+  .luxury-bottom-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
+    background: rgba(201,168,76,0.15);
+  }
+  .luxury-tile {
+    background: #0d0c08; padding: 3.5rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: 280px; position: relative; overflow: hidden;
+    transition: background 0.4s;
+  }
+  .luxury-tile:hover { background: #1a1710; }
+  .luxury-tile-bg {
+    position: absolute; inset: 0;
+    opacity: 0.04; transition: opacity 0.4s;
+    background: radial-gradient(ellipse at center, var(--gold) 0%, transparent 70%);
+  }
+  .luxury-tile:hover .luxury-tile-bg { opacity: 0.08; }
+  .luxury-tile-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .luxury-tile-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; line-height: 1.1;
+  }
+  .luxury-tile-desc {
+    font-size: 0.85rem; font-weight: 300; line-height: 1.7;
+    color: var(--muted); margin-top: 1rem;
+  }
+  .luxury-tile.featured .luxury-tile-title { font-size: 2.8rem; }
+  .luxury-brands-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 1px; background: rgba(201,168,76,0.08);
+    margin-top: 2px;
+  }
+  .luxury-brand-cell {
+    background: #0d0c08; padding: 1.5rem 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s;
+  }
+  .luxury-brand-cell:hover { background: #1a1710; }
+  .luxury-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 400;
+    color: var(--muted); text-align: center;
+    letter-spacing: 0.08em; transition: color 0.3s;
+  }
+  .luxury-brand-cell:hover .luxury-brand-name { color: var(--gold); }
+
+  /* DINING SECTION */
+  #dining { padding: 8rem 4rem; background: var(--dark); }
+  .dining-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: rgba(201,168,76,0.1);
+  }
+  .dining-card {
+    background: var(--dark); padding: 3rem 2.5rem;
+    position: relative; transition: background 0.4s;
+    display: flex; flex-direction: column;
+  }
+  .dining-card:hover { background: var(--dark2); }
+  .dining-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 700; color: rgba(201,168,76,0.06);
+    line-height: 1; position: absolute; top: 1rem; right: 1.5rem;
+  }
+  .dining-category {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .dining-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .dining-card-desc {
+    font-size: 0.88rem; font-weight: 300; line-height: 1.7;
+    color: var(--muted); flex: 1;
+  }
+  .dining-card-stat {
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--gold);
+  }
+  .dining-card-stat-label {
+    font-size: 0.6rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.2rem;
+  }
+
+  /* ENTERTAINMENT */
+  #entertainment {
+    padding: 8rem 4rem;
+    background: var(--black);
+  }
+  .ent-showcase {
+    max-width: 1300px; margin: 0 auto;
+  }
+  .ent-hero {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    background: rgba(201,168,76,0.1); margin-bottom: 2px;
+  }
+  .ent-hero-main {
+    background: linear-gradient(135deg, #0d1a0d 0%, #0a2a0d 50%, #0d1a0d 100%);
+    padding: 4rem; min-height: 400px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden;
+  }
+  .ent-hero-main::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(50,200,80,0.08) 0%, transparent 70%);
+  }
+  .ent-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: #4CAF50; margin-bottom: 1rem;
+  }
+  .ent-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .ent-desc {
+    font-size: 0.88rem; font-weight: 300; line-height: 1.7; color: var(--muted);
+  }
+  .ent-grid-small {
+    display: grid; grid-template-rows: 1fr 1fr; gap: 2px;
+    background: rgba(201,168,76,0.1);
+  }
+  .ent-card-small {
+    background: var(--dark2); padding: 2.5rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; min-height: 196px;
+  }
+  .ent-card-small:nth-child(1) {
+    background: linear-gradient(135deg, #0d0d1a 0%, #0a0a2a 100%);
+  }
+  .ent-card-small:nth-child(2) {
+    background: linear-gradient(135deg, #1a0d0d 0%, #2a0a0a 100%);
+  }
+  .ent-card-small::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  .ent-card-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .ent-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300;
+  }
+  .ent-bottom-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    background: rgba(201,168,76,0.1);
+  }
+  .ent-stat-card {
+    background: var(--dark); padding: 2.5rem 2rem;
+    text-align: center; transition: background 0.3s;
+  }
+  .ent-stat-card:hover { background: var(--dark2); }
+  .ent-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .ent-stat-label {
+    font-size: 0.7rem; font-weight: 300;
+    letter-spacing: 0.1em; color: var(--muted);
+    margin-top: 0.6rem; line-height: 1.4;
+  }
+
+  /* EVENTS SECTION */
+  #events {
+    padding: 8rem 4rem;
+    background: linear-gradient(135deg, #0a0a0d 0%, #0d0d1a 50%, #0a0a0d 100%);
+  }
+  .events-layout {
+    max-width: 1300px; margin: 0 auto;
+  }
+  .events-top {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 6rem;
+    margin-bottom: 5rem; align-items: center;
+  }
+  .events-side-stat {
+    text-align: center; padding: 3rem; border: 1px solid rgba(201,168,76,0.2);
+    position: relative; overflow: hidden;
+  }
+  .events-side-stat::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.04) 0%, transparent 70%);
+  }
+  .events-big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .events-big-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--muted); margin-top: 1rem; line-height: 1.6;
+  }
+  .events-types {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .events-type {
+    padding: 2rem 0; border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .events-type-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .events-type-desc {
+    font-size: 0.88rem; font-weight: 300; line-height: 1.7; color: var(--muted);
+  }
+  .events-venue-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: rgba(201,168,76,0.1);
+  }
+  .venue-card {
+    background: rgba(201,168,76,0.02); padding: 3rem 2.5rem;
+    position: relative; overflow: hidden; transition: background 0.4s;
+  }
+  .venue-card:hover { background: rgba(201,168,76,0.05); }
+  .venue-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .venue-card:hover::after { transform: scaleX(1); }
+  .venue-capacity {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--gold); line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .venue-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; margin-bottom: 1rem;
+  }
+  .venue-desc {
+    font-size: 0.85rem; font-weight: 300; line-height: 1.7; color: var(--muted);
+  }
+  .venue-features {
+    margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .venue-feature {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); display: flex; align-items: center; gap: 0.6rem;
+  }
+  .venue-feature::before {
+    content: ''; width: 4px; height: 4px;
+    background: var(--gold); border-radius: 50%;
+  }
+
+  /* SPONSORSHIP */
+  #sponsorship { padding: 8rem 4rem; background: var(--dark); }
+  .sponsor-tiers {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    background: rgba(201,168,76,0.1);
+  }
+  .sponsor-tier {
+    background: var(--dark); padding: 3.5rem 3rem;
+    position: relative; transition: background 0.4s;
+  }
+  .sponsor-tier:hover { background: var(--dark2); }
+  .sponsor-tier.featured {
+    background: linear-gradient(135deg, #1a1510 0%, #221c0e 100%);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .tier-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--black); background: var(--gold);
+    padding: 0.4rem 1rem; display: inline-block; margin-bottom: 2rem;
+  }
+  .tier-badge.silver { background: #C0C0C0; }
+  .tier-badge.platinum { background: linear-gradient(135deg, #E5E4E2, #BCC6CC); }
+  .tier-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; margin-bottom: 0.5rem;
+  }
+  .tier-reach {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--gold);
+    margin-bottom: 2rem;
+  }
+  .tier-features { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .tier-feature {
+    font-size: 0.85rem; font-weight: 300; color: var(--muted);
+    display: flex; align-items: center; gap: 0.8rem; padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .tier-feature::before {
+    content: ''; width: 5px; height: 5px; flex-shrink: 0;
+    background: var(--gold); border-radius: 50%;
+  }
+
+  /* CTA */
+  #cta {
+    padding: 10rem 4rem;
+    background: linear-gradient(135deg, #0A0A0A 0%, #0d0c08 50%, #0A0A0A 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 100% 80% at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .cta-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300; line-height: 1.0; margin-bottom: 2rem;
+  }
+  .cta-title em { font-style: italic; color: var(--gold); }
+  .cta-desc {
+    font-size: 1rem; font-weight: 300; line-height: 1.8;
+    color: var(--muted); margin-bottom: 3.5rem; max-width: 500px; margin-left: auto; margin-right: auto;
+  }
+  .cta-actions {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+  .cta-paths {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: rgba(201,168,76,0.15);
+    margin-top: 5rem; text-align: left;
+  }
+  .cta-path {
+    background: rgba(201,168,76,0.02); padding: 2.5rem 2rem;
+    transition: background 0.3s; cursor: none;
+  }
+  .cta-path:hover { background: rgba(201,168,76,0.06); }
+  .cta-path-icon {
+    width: 40px; height: 40px; margin-bottom: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cta-path-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .cta-path-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  .cta-path-desc {
+    font-size: 0.85rem; font-weight: 300; line-height: 1.6; color: var(--muted);
+  }
+  .cta-path-action {
+    margin-top: 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .cta-path-action::after { content: '→'; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); padding: 3rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--white);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.72rem; font-weight: 300;
+    letter-spacing: 0.1em; color: rgba(255,255,255,0.25);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--dark2); border: 1px solid rgba(201,168,76,0.3);
+    padding: 4rem; max-width: 500px; width: 90%;
+    transform: translateY(20px); transition: transform 0.3s;
+    position: relative;
+  }
+  .modal-overlay.active .modal-box { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 32px; height: 32px; cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 1.2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: border-color 0.3s, color 0.3s; background: none;
+  }
+  .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+  .modal-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; font-weight: 600; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; margin-bottom: 1rem;
+  }
+  .modal-desc {
+    font-size: 0.88rem; font-weight: 300; line-height: 1.7; color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .modal-input {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 1rem; font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem; margin-bottom: 1rem; outline: none;
+    transition: border-color 0.3s;
+  }
+  .modal-input:focus { border-color: var(--gold); }
+  .modal-input::placeholder { color: rgba(255,255,255,0.2); }
+
+  /* COUNTER ANIMATION */
+  .count-up { display: inline-block; }
+
+  /* Active nav link */
+  .nav-links a.active { color: var(--gold); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    #why, #retail, #luxury, #dining, #entertainment, #events, #sponsorship, #cta { padding: 5rem 2rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .retail-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .luxury-top-row { grid-template-columns: 1fr; }
+    .luxury-bottom-row { grid-template-columns: 1fr; }
+    .luxury-brands-grid { grid-template-columns: repeat(3, 1fr); }
+    .dining-grid { grid-template-columns: 1fr; }
+    .ent-hero { grid-template-columns: 1fr; }
+    .ent-bottom-row { grid-template-columns: 1fr 1fr; }
+    .events-top { grid-template-columns: 1fr; gap: 3rem; }
+    .events-venue-row { grid-template-columns: 1fr; }
+    .sponsor-tiers { grid-template-columns: 1fr; }
+    .cta-paths { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 2rem; text-align: center; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Mall <span>of</span> America</a>
+  <ul class="nav-links">
+    <li><a href="#why">Overview</a></li>
+    <li><a href="#retail">Retail</a></li>
+    <li><a href="#luxury">Luxury</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#entertainment">Entertainment</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#sponsorship">Partners</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('contact')">Request a Meeting</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-bg">
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bloomington, Minnesota · Est. 1992</div>
+    <h1 class="hero-title">
+      Mall of<br><em>America</em>
+    </h1>
+    <p class="hero-subtitle">The Most Visited Destination in the United States</p>
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num count-up" data-target="40">0</div>
+        <div class="hero-stat-label">Million Visitors / Year</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num count-up" data-target="520">0</div>
+        <div class="hero-stat-label">Stores & Restaurants</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num count-up" data-target="5" data-suffix=".6M sqft">0</div>
+        <div class="hero-stat-label">Square Feet</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">$2B+</div>
+        <div class="hero-stat-label">Annual Revenue Potential</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#why" class="btn-primary">
+        <span>Explore the Opportunity</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <button class="btn-outline" onclick="openModal('contact')">
+        <span>Schedule a Tour</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-text">Scroll to Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <span class="marquee-item">40 Million Annual Visitors <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">520+ Stores & Experiences <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">5.6 Million Sq Ft <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">America's #1 Destination <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Nickelodeon Universe Theme Park <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">SEA LIFE Aquarium <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">300+ Events Per Year <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">$2B+ Economic Impact <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">40 Million Annual Visitors <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">520+ Stores & Experiences <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">5.6 Million Sq Ft <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">America's #1 Destination <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Nickelodeon Universe Theme Park <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">SEA LIFE Aquarium <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">300+ Events Per Year <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">$2B+ Economic Impact <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- WHY MOA -->
+<section id="why">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Why Mall of America</div>
+    <h2 class="section-title">A Destination Unlike<br><em>Any Other</em></h2>
+    <p class="section-desc">More than a mall — a city within a city. MOA draws visitors from across the globe, making it the most powerful commercial platform in North America.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-card-num">01</div>
+      <div class="why-card-icon">
+        <svg viewBox="0 0 28 28"><path d="M14 2C8.5 2 4 6.5 4 12c0 7.5 10 14 10 14s10-6.5 10-14c0-5.5-4.5-10-10-10zm0 13.5c-2 0-3.5-1.5-3.5-3.5S12 8.5 14 8.5s3.5 1.5 3.5 3.5-1.5 3.5-3.5 3.5z"/></svg>
+      </div>
+      <div class="why-card-stat">40M+</div>
+      <div class="why-card-title">Annual Visitors</div>
+      <div class="why-card-desc">More visitors than Disney World and the Grand Canyon combined. MOA welcomes guests from all 50 states and over 80 countries every year.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-card-num">02</div>
+      <div class="why-card-icon">
+        <svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="2"/><path d="M3 10h22M10 10v16"/></svg>
+      </div>
+      <div class="why-card-stat">5.6M</div>
+      <div class="why-card-title">Square Feet</div>
+      <div class="why-card-desc">The largest mall in the United States — equivalent to 87 football fields — featuring retail, dining, entertainment, hotels, and event spaces all under one roof.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-card-num">03</div>
+      <div class="why-card-icon">
+        <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="11"/><path d="M14 8v6l4 2"/></svg>
+      </div>
+      <div class="why-card-stat">365</div>
+      <div class="why-card-title">Days of Activation</div>
+      <div class="why-card-desc">Year-round programming, seasonal events, and live entertainment ensure consistent high foot traffic every single day — no seasonality risk for tenants or partners.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-card-num">04</div>
+      <div class="why-card-icon">
+        <svg viewBox="0 0 28 28"><path d="M4 20l6-6 4 4 6-8 4 4"/><path d="M2 24h24"/></svg>
+      </div>
+      <div class="why-card-stat">$2B+</div>
+      <div class="why-card-title">Economic Impact</div>
+      <div class="why-card-desc">MOA generates over $2 billion in annual economic impact for the region, with 12,000+ employees and direct connectivity to Minneapolis-St. Paul International Airport.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RETAIL SECTION -->
+<section id="retail">
+  <div class="retail-layout">
+    <div class="retail-visual reveal">
+      <div class="retail-img-main">
+        <div class="retail-img-inner">
+          <div class="retail-img-label">Premier Tenant Mix</div>
+          <div class="retail-brand-list">
+            <div class="retail-brand">Nike</div>
+            <div class="retail-brand">Apple</div>
+            <div class="retail-brand">H&M</div>
+            <div class="retail-brand">Zara</div>
+            <div class="retail-brand">Coach</div>
+            <div class="retail-brand">Levi's</div>
+            <div class="retail-brand">Lush</div>
+            <div class="retail-brand">Tesla</div>
+            <div class="retail-brand">Sephora</div>
+            <div class="retail-brand">Nordstrom</div>
+            <div class="retail-brand">Macy's</div>
+            <div class="retail-brand">Bloomingdale's</div>
+          </div>
+        </div>
+      </div>
+      <div class="retail-accent-box">
+        <div class="retail-accent-num">520+</div>
+        <div class="retail-accent-label">Retail Tenants</div>
+      </div>
+    </div>
+    <div class="retail-content reveal reveal-delay-2">
+      <div class="section-eyebrow" style="justify-content: flex-start;">
+        <span style="width:40px;height:1px;background:var(--gold);opacity:.5;display:inline-block;"></span>
+        Retail Opportunity
+      </div>
+      <h2 class="section-title" style="text-align:left;">The Nation's<br><em>Premier</em><br>Retail Address</h2>
+      <p class="section-desc" style="text-align:left; margin-left:0;">From flagship stores to exclusive pop-ups, MOA offers unmatched retail real estate with guaranteed foot traffic and brand visibility at unprecedented scale.</p>
+      <div class="retail-tags">
+        <span class="retail-tag">Flagship Retail</span>
+        <span class="retail-tag">Pop-Up Spaces</span>
+        <span class="retail-tag">Anchor Tenants</span>
+        <span class="retail-tag">Luxury Wing</span>
+        <span class="retail-tag">F&B Leasing</span>
+        <span class="retail-tag">Kiosk Opportunities</span>
+      </div>
+      <ul class="retail-feature-list">
+        <li class="retail-feature-item"><strong>40M+ captive audience</strong> — Your store is discovered by visitors who come specifically to experience MOA, not just to shop.</li>
+        <li class="retail-feature-item"><strong>4 anchor department stores</strong> — Nordstrom, Macy's, Bloomingdale's, and Sears drive destination traffic that flows through the entire property.</li>
+        <li class="retail-feature-item"><strong>Flexible leasing formats</strong> — Long-term leases, seasonal pop-ups, weekend kiosks, and brand activation spaces all available.</li>
+        <li class="retail-feature-item"><strong>High-income visitor demographics</strong> — Avg household income of MOA visitors exceeds $75,000, with strong luxury and aspirational spending power.</li>
+      </ul>
+      <div style="margin-top:2.5rem; display:flex; gap:1rem;">
+        <button class="btn-primary" onclick="openModal('leasing')">Inquire About Leasing</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LUXURY SECTION -->
+<section id="luxury">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Elevated Retail</div>
+      <h2 class="section-title">The Luxury<br><em>Experience</em></h2>
+      <p class="section-desc">MOA's premium district offers luxury brands a stage to command attention from the most engaged, high-intent shoppers in America.</p>
+    </div>
+    <div class="luxury-brands-showcase reveal">
+      <div class="luxury-top-row">
+        <div class="luxury-tile featured">
+          <div class="luxury-tile-bg"></div>
+          <div class="luxury-tile-label">Premium District</div>
+          <div class="luxury-tile-title">Where Luxury<br>Meets Scale</div>
+          <div class="luxury-tile-desc">A dedicated luxury corridor within MOA positions premium brands alongside the highest-intent shoppers, in a setting that rivals the world's great shopping destinations.</div>
+        </div>
+        <div class="luxury-tile">
+          <div class="luxury-tile-bg"></div>
+          <div class="luxury-tile-label">Visitor Demographics</div>
+          <div class="luxury-tile-title">High-Intent,<br>High-Income Shoppers</div>
+          <div class="luxury-tile-desc">35% of MOA visitors travel specifically to shop for luxury and premium goods. Average luxury transaction exceeds $450.</div>
+        </div>
+      </div>
+      <div class="luxury-bottom-row">
+        <div class="luxury-tile">
+          <div class="luxury-tile-bg"></div>
+          <div class="luxury-tile-label">Flagship Formats</div>
+          <div class="luxury-tile-title">Full Flagship<br>Opportunity</div>
+          <div class="luxury-tile-desc">Spaces of 2,000–15,000+ sqft available for full branded flagship experiences.</div>
+        </div>
+        <div class="luxury-tile">
+          <div class="luxury-tile-bg"></div>
+          <div class="luxury-tile-label">Pop-Up Studio</div>
+          <div class="luxury-tile-title">Seasonal &<br>Capsule Formats</div>
+          <div class="luxury-tile-desc">Launch collections, test markets, or activate seasonal campaigns in premium pop-up locations.</div>
+        </div>
+        <div class="luxury-tile">
+          <div class="luxury-tile-bg"></div>
+          <div class="luxury-tile-label">Brand Visibility</div>
+          <div class="luxury-tile-title">40M<br>Impressions</div>
+          <div class="luxury-tile-desc">Every visitor passes through the luxury wing. Guaranteed brand exposure to tens of millions annually.</div>
+        </div>
+      </div>
+      <div class="luxury-brands-grid">
+        <div class="luxury-brand-cell"><div class="luxury-brand-name">Coach</div></div>
+        <div class="luxury-brand-cell"><div class="luxury-brand-name">Kate Spade</div></div>
+        <div class="luxury-brand-cell"><div class="luxury-brand-name">Michael Kors</div></div>
+        <div class="luxury-brand-cell"><div class="luxury-brand-name">Tory Burch</div></div>
+        <div class="luxury-brand-cell"><div class="luxury-brand-name">Hugo Boss</div></div>
+        <div class="luxury-brand-cell"><div class="luxury-brand-name">Pandora</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DINING SECTION -->
+<section id="dining">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Dining & Lifestyle</div>
+      <h2 class="section-title">Food as a<br><em>Destination</em></h2>
+      <p class="section-desc">50+ restaurants, 20+ fast-casual concepts, and a food hall that rivals any urban dining destination in the country.</p>
+    </div>
+    <div class="dining-grid reveal">
+      <div class="dining-card">
+        <div class="dining-card-num">01</div>
+        <div class="dining-category">Fine Dining</div>
+        <div class="dining-card-title">Elevated Culinary Experiences</div>
+        <div class="dining-card-desc">Full-service restaurant concepts benefit from the captive audience of hotel guests, event attendees, and destination shoppers who plan multi-hour visits to MOA.</div>
+        <div class="dining-card-stat">4+ Hours</div>
+        <div class="dining-card-stat-label">Average Visit Duration</div>
+      </div>
+      <div class="dining-card">
+        <div class="dining-card-num">02</div>
+        <div class="dining-category">Fast Casual & QSR</div>
+        <div class="dining-card-title">High-Volume, High-Velocity</div>
+        <div class="dining-card-desc">With 40 million visitors, even the most specialized food concept achieves scale unavailable elsewhere. MOA's food courts and casual dining zones are among the highest-traffic in America.</div>
+        <div class="dining-card-stat">50+</div>
+        <div class="dining-card-stat-label">Dining Concepts On-Property</div>
+      </div>
+      <div class="dining-card">
+        <div class="dining-card-num">03</div>
+        <div class="dining-category">Food Hall & Specialty</div>
+        <div class="dining-card-title">The New Food Destination</div>
+        <div class="dining-card-desc">From international cuisines to celebrity chef concepts, MOA's evolving food program positions dining as a destination draw, not just a convenience for shoppers.</div>
+        <div class="dining-card-stat">$180M+</div>
+        <div class="dining-card-stat-label">Annual F&B Revenue</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTERTAINMENT -->
+<section id="entertainment">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Attractions & Entertainment</div>
+      <h2 class="section-title">America's Most<br><em>Immersive</em> Destination</h2>
+      <p class="section-desc">MOA is the only property in the world with a full indoor theme park, aquarium, mini-golf, escape rooms, and live entertainment venues — all under one roof.</p>
+    </div>
+    <div class="ent-showcase">
+      <div class="ent-hero reveal">
+        <div class="ent-hero-main">
+          <div class="ent-tag">Indoor Theme Park</div>
+          <div class="ent-title">Nickelodeon Universe</div>
+          <div class="ent-desc">The largest indoor theme park in the United States — 7 acres, 27 rides including roller coasters, and year-round operation. The single biggest draw for family visitors and a reason millions of people make MOA their primary destination.</div>
+        </div>
+        <div class="ent-grid-small">
+          <div class="ent-card-small">
+            <div class="ent-card-tag" style="color:#4FC3F7">Aquatic Experience</div>
+            <div class="ent-card-title">SEA LIFE Aquarium</div>
+          </div>
+          <div class="ent-card-small">
+            <div class="ent-card-tag" style="color:#EF9A9A">Gaming & Tech</div>
+            <div class="ent-card-title">FlyOver America</div>
+          </div>
+        </div>
+      </div>
+      <div class="ent-bottom-row reveal">
+        <div class="ent-stat-card">
+          <div class="ent-stat-num">7</div>
+          <div class="ent-stat-label">Acres of Indoor Theme Park</div>
+        </div>
+        <div class="ent-stat-card">
+          <div class="ent-stat-num">27</div>
+          <div class="ent-stat-label">Rides & Attractions</div>
+        </div>
+        <div class="ent-stat-card">
+          <div class="ent-stat-num">4+</div>
+          <div class="ent-stat-label">Hours Avg. Dwell Time</div>
+        </div>
+        <div class="ent-stat-card">
+          <div class="ent-stat-num">10+</div>
+          <div class="ent-stat-label">Unique Entertainment Venues</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS SECTION -->
+<section id="events">
+  <div class="events-layout">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Events & Platform</div>
+      <h2 class="section-title">A Global Stage for<br><em>Every Event</em></h2>
+      <p class="section-desc">From intimate brand activations to 10,000-person concerts — MOA's event infrastructure is the most versatile in the Midwest.</p>
+    </div>
+    <div class="events-top">
+      <div class="events-side-stat reveal">
+        <div class="events-big-num">300+</div>
+        <div class="events-big-label">Ticketed & Free<br>Events Per Year</div>
+      </div>
+      <div class="events-types reveal reveal-delay-2">
+        <div class="events-type">
+          <div class="events-type-title">Concerts & Live Music</div>
+          <div class="events-type-desc">MOA's rotunda and event stages have hosted world-class artists, brand-sponsored concerts, and seasonal music programming drawing thousands per event.</div>
+        </div>
+        <div class="events-type">
+          <div class="events-type-title">Brand Activations</div>
+          <div class="events-type-desc">Product launches, celebrity appearances, immersive brand experiences — MOA's high-traffic corridors deliver guaranteed audience engagement for any brand investment.</div>
+        </div>
+        <div class="events-type">
+          <div class="events-type-title">Corporate & Convention</div>
+          <div class="events-type-desc">With attached hotel capacity and flexible event spaces, MOA accommodates corporate retreats, industry conferences, and convention-scale gatherings seamlessly.</div>
+        </div>
+        <div class="events-type">
+          <div class="events-type-title">Seasonal Programming</div>
+          <div class="events-type-desc">Holiday events, fashion shows, fan conventions, and sports watch parties keep the calendar full and foot traffic elevated 365 days a year.</div>
+        </div>
+      </div>
+    </div>
+    <div class="events-venue-row reveal">
+      <div class="venue-card">
+        <div class="venue-capacity">10,000</div>
+        <div class="venue-name">The Rotunda</div>
+        <div class="venue-desc">MOA's iconic central atrium transforms into a world-class event venue. Full AV, rigging, and production capabilities.</div>
+        <div class="venue-features">
+          <div class="venue-feature">Full Production Rigging</div>
+          <div class="venue-feature">360° Brand Visibility</div>
+          <div class="venue-feature">Live Broadcast Ready</div>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-capacity">2,500</div>
+        <div class="venue-name">Stage Venues</div>
+        <div class="venue-desc">Multiple dedicated stage spaces throughout the property for intimate performances, product demos, and brand storytelling.</div>
+        <div class="venue-features">
+          <div class="venue-feature">Modular Configuration</div>
+          <div class="venue-feature">Built-In PA Systems</div>
+          <div class="venue-feature">Pop-Up Ready</div>
+        </div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-capacity">500+</div>
+        <div class="venue-name">Event Suites & Halls</div>
+        <div class="venue-desc">Dedicated meeting and event halls for private corporate functions, press events, and exclusive brand presentations.</div>
+        <div class="venue-features">
+          <div class="venue-feature">Private Access Available</div>
+          <div class="venue-feature">Catering Partners</div>
+          <div class="venue-feature">Hybrid Event Capable</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:4rem;" class="reveal">
+      <button class="btn-primary" onclick="openModal('events')">Book an Event Space</button>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORSHIP -->
+<section id="sponsorship">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Brand Partnerships</div>
+      <h2 class="section-title">Sponsorship &<br><em>Activation</em> Platform</h2>
+      <p class="section-desc">Partner with the most-visited destination in America. MOA offers brands unparalleled reach, activation space, and audience engagement at a scale no other single property can match.</p>
+    </div>
+    <div class="sponsor-tiers reveal">
+      <div class="sponsor-tier">
+        <div class="tier-badge silver">Silver</div>
+        <div class="tier-name">Brand Partner</div>
+        <div class="tier-reach">5M+ Impressions</div>
+        <ul class="tier-features">
+          <li class="tier-feature">Digital signage placement across property</li>
+          <li class="tier-feature">Social media co-branding (2M+ followers)</li>
+          <li class="tier-feature">Seasonal campaign inclusion</li>
+          <li class="tier-feature">Email marketing integration (1.5M subscribers)</li>
+          <li class="tier-feature">Event naming rights (select)</li>
+        </ul>
+        <div style="margin-top:2.5rem;">
+          <button class="btn-outline" onclick="openModal('sponsor')">Learn More</button>
+        </div>
+      </div>
+      <div class="sponsor-tier featured">
+        <div class="tier-badge">Gold</div>
+        <div class="tier-name">Presenting Sponsor</div>
+        <div class="tier-reach">20M+ Impressions</div>
+        <ul class="tier-features">
+          <li class="tier-feature">Premium physical activation space (permanent)</li>
+          <li class="tier-feature">Category exclusivity on-property</li>
+          <li class="tier-feature">Anchor event presenting rights</li>
+          <li class="tier-feature">Full social + digital content partnership</li>
+          <li class="tier-feature">VIP experiences and athlete/celebrity access</li>
+          <li class="tier-feature">Dedicated brand ambassador program</li>
+        </ul>
+        <div style="margin-top:2.5rem;">
+          <button class="btn-primary" onclick="openModal('sponsor')">Inquire Now</button>
+        </div>
+      </div>
+      <div class="sponsor-tier">
+        <div class="tier-badge platinum">Platinum</div>
+        <div class="tier-name">Title Sponsor</div>
+        <div class="tier-reach">40M+ Impressions</div>
+        <ul class="tier-features">
+          <li class="tier-feature">Property-wide naming integration</li>
+          <li class="tier-feature">Full category exclusivity + competitive lockout</li>
+          <li class="tier-feature">Custom branded experience build-out</li>
+          <li class="tier-feature">All media & PR rights</li>
+          <li class="tier-feature">Priority booking on all event inventory</li>
+          <li class="tier-feature">C-suite relationship access</li>
+        </ul>
+        <div style="margin-top:2.5rem;">
+          <button class="btn-outline" onclick="openModal('sponsor')">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-content">
+    <div class="section-eyebrow reveal" style="justify-content:center">Take the Next Step</div>
+    <h2 class="cta-title reveal reveal-delay-1">Your Brand<br>Belongs <em>Here</em></h2>
+    <p class="cta-desc reveal reveal-delay-2">40 million visitors are waiting. Whether you're looking to lease, activate, or sponsor — Mall of America is the platform that puts your brand in front of the nation.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <button class="btn-primary" onclick="openModal('contact')">
+        <span>Request a Meeting</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="btn-outline" onclick="openModal('leasing')">
+        <span>Leasing Inquiry</span>
+      </button>
+      <button class="btn-outline" onclick="openModal('events')">
+        <span>Book a Venue</span>
+      </button>
+    </div>
+    <div class="cta-paths reveal reveal-delay-4">
+      <div class="cta-path" onclick="openModal('leasing')">
+        <div class="cta-path-icon">
+          <svg viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="1"/><path d="M6 9h6M9 6v6"/></svg>
+        </div>
+        <div class="cta-path-title">Retail Leasing</div>
+        <div class="cta-path-desc">Explore available spaces across all retail formats — flagship, inline, pop-up, kiosk, and F&B.</div>
+        <div class="cta-path-action">Start a Conversation</div>
+      </div>
+      <div class="cta-path" onclick="openModal('sponsor')">
+        <div class="cta-path-icon">
+          <svg viewBox="0 0 18 18"><path d="M9 2l2 5h5l-4 3 1.5 5L9 12l-4.5 3L6 10 2 7h5z"/></svg>
+        </div>
+        <div class="cta-path-title">Brand Partnership</div>
+        <div class="cta-path-desc">Commission a custom sponsorship package tailored to your brand objectives and target demographics.</div>
+        <div class="cta-path-action">Build Your Package</div>
+      </div>
+      <div class="cta-path" onclick="openModal('events')">
+        <div class="cta-path-icon">
+          <svg viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="12" rx="1"/><path d="M6 2v4M12 2v4M2 9h14"/></svg>
+        </div>
+        <div class="cta-path-title">Event Booking</div>
+        <div class="cta-path-desc">Reserve the Rotunda, a stage venue, or a dedicated event suite for your next activation or production.</div>
+        <div class="cta-path-action">Check Availability</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mall <span>of</span> America</div>
+  <div class="footer-copy">© 2026 Mall of America · Commercial Sales Deck · Confidential</div>
+  <div class="footer-links">
+    <a href="#why">Overview</a>
+    <a href="#retail">Retail</a>
+    <a href="#events">Events</a>
+    <a href="#" onclick="openModal('contact'); return false;">Contact</a>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-contact">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('contact')">✕</button>
+    <div class="modal-eyebrow">Commercial Sales Team</div>
+    <div class="modal-title">Request a Meeting</div>
+    <div class="modal-desc">Our commercial team will be in touch within 24 hours to discuss how Mall of America can work for your brand or business.</div>
+    <input class="modal-input" type="text" placeholder="Your Name">
+    <input class="modal-input" type="text" placeholder="Company">
+    <input class="modal-input" type="email" placeholder="Email Address">
+    <button class="btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="closeModal('contact')">Send Inquiry →</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-leasing">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('leasing')">✕</button>
+    <div class="modal-eyebrow">Retail Leasing</div>
+    <div class="modal-title">Leasing Inquiry</div>
+    <div class="modal-desc">Tell us about your space needs and a leasing specialist will prepare a custom availability report for your category.</div>
+    <input class="modal-input" type="text" placeholder="Brand / Company Name">
+    <input class="modal-input" type="text" placeholder="Space Type (Flagship / Pop-Up / F&B / Kiosk)">
+    <input class="modal-input" type="text" placeholder="Desired Square Footage">
+    <input class="modal-input" type="email" placeholder="Contact Email">
+    <button class="btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="closeModal('leasing')">Submit Inquiry →</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-events">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('events')">✕</button>
+    <div class="modal-eyebrow">Events & Venues</div>
+    <div class="modal-title">Book a Venue</div>
+    <div class="modal-desc">From intimate activations to 10,000-capacity productions — our events team will match you to the perfect space.</div>
+    <input class="modal-input" type="text" placeholder="Event Name / Type">
+    <input class="modal-input" type="text" placeholder="Expected Attendance">
+    <input class="modal-input" type="text" placeholder="Preferred Dates">
+    <input class="modal-input" type="email" placeholder="Contact Email">
+    <button class="btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="closeModal('events')">Check Availability →</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-sponsor">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('sponsor')">✕</button>
+    <div class="modal-eyebrow">Brand Partnerships</div>
+    <div class="modal-title">Sponsorship Inquiry</div>
+    <div class="modal-desc">Let us build a custom partnership package that delivers your brand to millions of engaged visitors at America's most iconic destination.</div>
+    <input class="modal-input" type="text" placeholder="Brand / Agency Name">
+    <input class="modal-input" type="text" placeholder="Partnership Tier Interest">
+    <input class="modal-input" type="text" placeholder="Campaign Objective">
+    <input class="modal-input" type="email" placeholder="Contact Email">
+    <button class="btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="closeModal('sponsor')">Request Proposal →</button>
+  </div>
+</div>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a,button,[onclick]').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '6px'; cursor.style.height = '6px';
+    cursorRing.style.width = '52px'; cursorRing.style.height = '52px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px'; cursor.style.height = '10px';
+    cursorRing.style.width = '38px'; cursorRing.style.height = '38px';
+  });
+});
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+  updateActiveNav();
+});
+
+// Active nav
+function updateActiveNav() {
+  const sections = ['why','retail','luxury','dining','entertainment','events','sponsorship'];
+  const links = document.querySelectorAll('.nav-links a');
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 200) current = id;
+  });
+  links.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObserver.observe(el));
+
+// Count up animation
+const counters = document.querySelectorAll('.count-up[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '+';
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current) + (current >= target ? suffix : '');
+        if (current >= target) clearInterval(timer);
+      }, 16);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// Modal
+function openModal(type) {
+  document.getElementById('modal-' + type).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(type) {
+  document.getElementById('modal-' + type).classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) {
+      const id = overlay.id.replace('modal-','');
+      closeModal(id);
+    }
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => {
+      closeModal(m.id.replace('modal-',''));
+    });
+  }
+});
+</script>
+</body>
+</html>
